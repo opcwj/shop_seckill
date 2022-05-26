@@ -1,4 +1,4 @@
-package cn.wolfcode.mq;
+package cn.wolfcode.mqutil;
 
 import cn.wolfcode.domain.LoginLog;
 import cn.wolfcode.mapper.UserMapper;

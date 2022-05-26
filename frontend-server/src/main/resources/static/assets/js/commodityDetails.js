@@ -40,10 +40,11 @@ function snapped (seckillId, time) {
             contentType:'application/x-www-form-urlencoded;charset=UTF-8',
             data: {seckillId:seckillId,time:time},
         }, function(params){
-            // if(!socket){
-            //     socket = createScoket(token);
-            // }
-            window.location.href="/order_detail.html?orderNo="+params.data;
+            if(!socket){    //异步下单返回
+                socket = createScoket(token);
+            }
+            layer.msg(params.data);
+            //window.location.href="/order_detail.html?orderNo="+params.data;  同步下单返回订单号，跳转到订单详情页
         });
     } else {
         layer.confirm('请先进行登录！！', {

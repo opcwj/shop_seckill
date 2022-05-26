@@ -35,6 +35,7 @@ public class RequireLoginInterceptor implements HandlerInterceptor {
                     return false;
                 }
                 UserInfo userInfo = JSON.parseObject(redisTemplate.opsForValue().get(CommonRedisKey.USER_TOKEN.getRealKey(token)),UserInfo.class);
+                // 登录超时或是伪造的token
                 if(userInfo==null){
                     response.getWriter().write(JSON.toJSONString(Result.error(CommonCodeMsg.TOKEN_INVALID)));
                     return false;

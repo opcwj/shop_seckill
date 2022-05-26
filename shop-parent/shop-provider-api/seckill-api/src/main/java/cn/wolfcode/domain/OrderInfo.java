@@ -13,8 +13,8 @@ import java.util.Date;
 @Setter
 @Getter
 public class OrderInfo implements Serializable {
-    public static final Integer STATUS_ARREARAGE = 0;//未付款
-    public static final Integer STATUS_ACCOUNT_PAID = 1;//已付款
+    public static final Integer STATUS_UNPAID = 0;//未付款
+    public static final Integer STATUS_PAID = 1;//已付款
     public static final Integer STATUS_CANCEL = 2;//手动取消订单
     public static final Integer STATUS_TIMEOUT = 3;//超时取消订单
     public static final Integer STATUS_REFUND = 4;//已退款
@@ -30,10 +30,10 @@ public class OrderInfo implements Serializable {
     private BigDecimal productPrice;//商品原价
     private BigDecimal seckillPrice;//秒杀价格
     private Long intergral;//消耗积分
-    private Integer status = STATUS_ARREARAGE;//订单状态
+    private Integer status = STATUS_UNPAID;//订单状态
     private Date createDate;//订单创建时间
     private Date payDate;//订单支付时间
-    private int payType;//支付方式 1-在线支付 2-积分支付
+    private int payType;//支付方式 0-在线支付 1-积分支付
     private Date seckillDate;//秒杀的日期
     private Integer seckillTime;// 秒杀场次
     private Long seckillId;//秒杀商品ID

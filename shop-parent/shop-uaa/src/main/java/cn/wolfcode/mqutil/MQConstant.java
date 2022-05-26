@@ -1,4 +1,4 @@
-package cn.wolfcode.mq;
+package cn.wolfcode.mqutil;
 
 public class MQConstant {
     //登录事件的消息队列

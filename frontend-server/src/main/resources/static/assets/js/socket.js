@@ -3,9 +3,9 @@ function createScoket(token){
     if(typeof(WebSocket) == "undefined") {
         console.log("您的浏览器不支持WebSocket");
     }else{
-        var host = window.location.origin.replace("http:","ws:")
-        //实现化WebSocket对象，指定要连接的服务器地址与端口  建立连接
-        socket = new WebSocket(host+":9000/ws/"+token);
+        //var host = window.location.origin.replace("http:","ws:")
+        //实例化WebSocket对象，指定要连接的服务器地址与端口  建立连接
+        socket = new WebSocket("ws://localhost:9000/ws/"+token);
         //打开事件
         socket.onopen = function() {
             console.log("Socket 已打开");

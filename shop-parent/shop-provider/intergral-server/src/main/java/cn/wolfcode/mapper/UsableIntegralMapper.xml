@@ -31,4 +31,8 @@
     gmt_modified = now()
     where user_id = #{userId}
   </update>
+  <select id="find" resultType="cn.wolfcode.domain.UsableIntegral">
+    select user_id,gmt_created,gmt_modified,amount,freezed_amount from t_usable_integral
+    where user_id = #{userId}
+  </select>
 </mapper>

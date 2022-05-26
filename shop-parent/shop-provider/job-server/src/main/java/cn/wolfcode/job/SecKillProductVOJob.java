@@ -20,13 +20,16 @@ import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Component;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
-import static org.apache.zookeeper.ZooDefs.OpCode.getData;
-
 /**
- * 用于处理每日秒杀商品缓存的定时任务
+ * 用于处理每日秒杀商品缓存的定时任务：
+ * 	1.缓存秒杀商品
+ * 	2.单独缓存秒杀商品的库存
  */
 @Component
 @Setter
@@ -73,14 +76,22 @@ public class SecKillProductVOJob implements SimpleJob {
 					vos.add(vo);
 				}
 
-				//4.把 vos 数据缓存到 redis中
+				//4.把 vos 数据和库存数缓存到 redis中
 				if (vos.size() > 0) {
 					String key = JobRedisKey.SECKILL_PRODUCT_LIST.getRealKey(time);
+					String stockKey = JobRedisKey.SECKILL_STOCK_COUNT_HASH.getRealKey(time);
 					Map<String,String> map = new HashMap<>();
+					Map<String,String> stockMap = new HashMap<>();
 
-					// hashKey为秒杀 id，hashVal为 vo的 JSON字符串
-					vos.forEach(vo -> map.put(vo.getId().toString(), JSON.toJSONString(vo)));
+					vos.forEach(vo -> {
+						//4.1把 vo放进 map供后面缓存: hashKey为秒杀 id，hashVal为 vo的 JSON字符串
+						map.put(vo.getId().toString(), JSON.toJSONString(vo));
+						//4.2把每个商品的库存放进 stockMap供后面缓存：hashKey为秒杀 id, hashVal为 vo.getStockCount()的字符串
+						stockMap.put(vo.getId().toString(), vo.getStockCount().toString());
+					});
 					redisTemplate.opsForHash().putAll(key, map);
+					redisTemplate.opsForHash().putAll(stockKey, stockMap);
+					log.info("缓存场次："+time+"点的秒杀商品数据和库存到 Redis完成！");
 				}
 			}
 		}

@@ -1,12 +1,12 @@
 package cn.wolfcode.service.impl;
 
 import cn.wolfcode.common.domain.UserInfo;
-import cn.wolfcode.domain.UserResponse;
 import cn.wolfcode.common.exception.BusinessException;
 import cn.wolfcode.domain.LoginLog;
 import cn.wolfcode.domain.UserLogin;
+import cn.wolfcode.domain.UserResponse;
 import cn.wolfcode.mapper.UserMapper;
-import cn.wolfcode.mq.MQConstant;
+import cn.wolfcode.mqutil.MQConstant;
 import cn.wolfcode.redis.CommonRedisKey;
 import cn.wolfcode.redis.UaaRedisKey;
 import cn.wolfcode.service.IUserService;

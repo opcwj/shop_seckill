@@ -28,4 +28,32 @@ public interface ISeckillProductService {
 	 * @return
 	 */
 	SeckillProductVo find(Integer time, Long seckillId);
+
+	/**
+	 * 对应秒杀商品库存 -1
+	 * @param seckillId
+	 * @return
+	 */
+	boolean decrStock(Long seckillId);
+
+	/**
+	 * 回补预库存
+	 * @param seckillId
+	 * @param time
+	 */
+	void syncRedisStock(Long seckillId, Integer time);
+
+	/**
+	 * 回补真实库存
+	 * @param seckillId
+	 */
+	boolean incrStock(Long seckillId);
+
+	/**
+	 * 修改订单状态
+	 * @param orderNo
+	 * @param status
+	 * @return
+	 */
+	boolean changeOrderStatus(String orderNo, Integer status);
 }

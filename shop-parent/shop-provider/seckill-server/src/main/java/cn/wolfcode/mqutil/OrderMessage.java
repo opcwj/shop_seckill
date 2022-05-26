@@ -1,4 +1,4 @@
-package cn.wolfcode.mq;
+package cn.wolfcode.mqutil;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

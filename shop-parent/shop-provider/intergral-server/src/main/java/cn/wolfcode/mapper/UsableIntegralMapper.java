@@ -1,5 +1,6 @@
 package cn.wolfcode.mapper;
 
+import cn.wolfcode.domain.UsableIntegral;
 import org.apache.ibatis.annotations.Param;
 
 
@@ -28,9 +29,16 @@ public interface UsableIntegralMapper {
     void unFreezeIntergral(@Param("userId") Long userId, @Param("amount") Long amount);
 
     /**
-     * 增加积分
+     * 增加/减少积分
      * @param userId
      * @param amount
      */
-    void addIntergral(@Param("userId") Long userId, @Param("amount") Long amount);
+    int addIntergral(@Param("userId") Long userId, @Param("amount") Long amount);
+
+    /**
+     * 根据用户id查询用户可用积分对象
+     * @param userId
+     * @return
+     */
+    UsableIntegral find(Long userId);
 }
